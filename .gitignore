@@ -1,9 +1,24 @@
+# ROS2 build stuff
 build/
 install/
 log/
-*.onnx
-*.json
+
+# Ignore ALL ROS2 source except your package
+src/*
+
+# Allow ONLY your package
+!src/k9_piper_voice/
+
+# Python
 __pycache__/
 *.pyc
+
+# Virtual envs
 k9_tts_env/
+
+# Large files
+*.onnx
+*.json
+
+# Piper build
 piper/build/
