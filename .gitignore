@@ -1,0 +1,9 @@
+build/
+install/
+log/
+*.onnx
+*.json
+__pycache__/
+*.pyc
+k9_tts_env/
+piper/build/

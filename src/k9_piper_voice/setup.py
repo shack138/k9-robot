@@ -1,0 +1,26 @@
+from setuptools import setup, find_packages
+
+package_name = 'k9_piper_voice'
+
+setup(
+    name=package_name,
+    version='0.0.0',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/k9_piper_voice']),
+        ('share/k9_piper_voice/launch', ['launch/k9_piper_voice.launch.py']),
+        ('share/k9_piper_voice', ['package.xml']),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='K-9',
+    maintainer_email='K-9@todo.todo',
+    description='K-9 Piper TTS Node with ROS2 integration',
+    license='Apache-2.0',
+    entry_points={
+        'console_scripts': [
+            'k9_tts_node = k9_piper_voice.k9_tts_node:main'
+        ],
+    },
+)
