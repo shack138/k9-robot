@@ -20,7 +20,8 @@ setup(
     license='Apache-2.0',
     entry_points={
         'console_scripts': [
-            'k9_tts_node = k9_piper_voice.k9_tts_node:main'
+            'k9_tts_node = k9_piper_voice.k9_tts_node:main',
+            'k9_voice_input_node = k9_piper_voice.k9_voice_input_node:main',
         ],
     },
 )

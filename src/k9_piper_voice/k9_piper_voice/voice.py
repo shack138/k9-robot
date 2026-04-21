@@ -1,7 +1,5 @@
-import os
 import subprocess
-import struct
-import tempfile
+
 
 class PiperVoice:
     def __init__(self, model_path):
@@ -13,7 +11,7 @@ class PiperVoice:
         return cls(model_path)
 
     def _load_config(self, model_path):
-        # Hardcoded sample rate for now
+        # Hardcoded sample rate for current K-9 model
         return type("Config", (object,), {"sample_rate": 22050})
 
     def synthesize_stream_raw(self, text):
@@ -26,16 +24,23 @@ class PiperVoice:
             "--noise-w", "0.8",
         ]
 
-        with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as proc:
-            proc.stdin.write(text.encode("utf-8"))
+        proc = subprocess.Popen(
+            cmd,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL
+        )
+
+        try:
+            proc.stdin.write((text + "\n").encode("utf-8"))
             proc.stdin.close()
 
+            chunk_size = 4096
             while True:
-                header = proc.stdout.read(4)
-                if not header:
-                    break
-                (length,) = struct.unpack("<I", header)
-                data = proc.stdout.read(length)
+                data = proc.stdout.read(chunk_size)
                 if not data:
                     break
                 yield data
+        finally:
+            proc.stdout.close()
+            proc.wait()

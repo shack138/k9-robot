@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 
-import rclpy
-from rclpy.node import Node
-from std_msgs.msg import String, Bool
-from queue import Queue, Empty
 import threading
 import numpy as np
+import rclpy
 import sounddevice as sd
+
+from queue import Queue, Empty
+from rclpy.node import Node
+from std_msgs.msg import String, Bool
 
 from k9_piper_voice.voice import PiperVoice
 
