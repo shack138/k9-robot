@@ -1,3 +1,5 @@
+import os
+from glob import glob
 from setuptools import setup, find_packages
 
 package_name = 'k9_piper_voice'
@@ -11,6 +13,7 @@ setup(
             ['resource/k9_piper_voice']),
         ('share/k9_piper_voice/launch', ['launch/k9_piper_voice.launch.py']),
         ('share/k9_piper_voice', ['package.xml']),
+        (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -22,6 +25,7 @@ setup(
         'console_scripts': [
             'k9_tts_node = k9_piper_voice.k9_tts_node:main',
             'k9_voice_input_node = k9_piper_voice.k9_voice_input_node:main',
+            'k9_command_node = k9_piper_voice.k9_command_node:main',
         ],
     },
 )

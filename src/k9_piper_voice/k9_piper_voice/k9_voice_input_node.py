@@ -69,7 +69,12 @@ class K9VoiceInputNode(Node):
         self.get_logger().info("Starting Whisper transcription...")
 
         try:
-            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                text=True,
+                check=True
+            )
             output = result.stdout
 
             transcript_lines = []
